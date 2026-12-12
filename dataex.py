@@ -212,6 +212,7 @@ def calculate_candidate_score(resume_text, job_description, job_requirements):
         if score is not None
     ]
 
+
     final_score = sum(
         score * weight for score, weight in available
     ) / sum(weight for score, weight in available)
