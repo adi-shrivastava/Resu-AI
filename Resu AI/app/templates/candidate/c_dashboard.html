@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Candidate workspace · Resu AI{% endblock %}
+
+{% block content %}
+<section class="dashboard-heading">
+  <p class="eyebrow">Candidate workspace</p>
+  <h1>Hi {{ user.name }}, let’s make your <span class="highlight">skills clear.</span></h1>
+  <p>Upload a resume to extract a profile that can be used in a matching demo.</p>
+</section>
+
+<div class="candidate-layout">
+  <section class="panel upload-panel">
+    <p class="eyebrow">Resume profile</p>
+    <h2>Upload your resume</h2>
+    <p>Resu AI will extract skills, experience, and education. It does not submit applications or make hiring decisions.</p>
+    <form data-candidate-resume-form>
+      <label for="candidate-resume">PDF, DOCX, or TXT</label>
+      <input id="candidate-resume" name="file" type="file" accept=".pdf,.docx,.txt" required>
+      <button class="button button-lime" type="submit" data-submit-button>Parse resume</button>
+      <p class="form-message" data-candidate-message role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section class="profile-result" data-profile-result hidden aria-live="polite">
+    <p class="eyebrow">Extracted profile</p>
+    <h2 data-profile-name></h2>
+    <div class="profile-stats">
+      <div><strong data-profile-experience></strong><span>years experience</span></div>
+      <div><strong data-profile-education></strong><span>education level</span></div>
+    </div>
+    <h3>Skills found</h3>
+    <div class="skill-list" data-profile-skills></div>
+  </section>
+</div>
+{% endblock %}

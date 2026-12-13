@@ -13,6 +13,12 @@ def test_health_endpoint():
     assert response.json()["status"] == "ready"
 
 
+def test_jinja_pages_render():
+    assert "Match by meaning" in client.get("/").text
+    assert "Log in" in client.get("/login").text
+    assert "Create account" in client.get("/signup").text
+
+
 def test_job_and_match_flow():
     job_response = client.post(
         "/jobs",
@@ -72,3 +78,7 @@ def test_signup_login_logout_flow():
         "password": "securepass123",
     })
     assert login_response.status_code == 200
+
+    dashboard = client.get("/dashboard")
+    assert dashboard.status_code == 200
+    assert "Recruiter workspace" in dashboard.text

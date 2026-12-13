@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block title %}Resu AI · Match by meaning{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">Semantic resume matching</p>
+    <h1>Turn the resume pile into a <span class="highlight">shortlist.</span></h1>
+    <p class="hero-description">
+      Match resumes to a job by meaning, not just keywords. See the score breakdown,
+      skill gaps, and a clear explanation for every result.
+    </p>
+    <div class="button-row">
+      <a class="button button-lime" href="{{ '/dashboard' if user else '/signup' }}">Get started</a>
+      <a class="button button-outline" href="#how">See how it works</a>
+    </div>
+    <p class="helper-text">Local scoring. Optional AI-written explanations.</p>
+  </div>
+
+  <div class="sample-stack" aria-label="Sample candidate match scores">
+    <p class="sample-label">A clearer shortlist · Python developer</p>
+    <article class="sample-card sample-card-one">
+      <div class="sample-score">87</div>
+      <div>
+        <strong>#1 · Candidate A</strong>
+        <div class="score-track"><span style="width:87%"></span></div>
+        <p>Python, FastAPI, SQL · Missing Docker</p>
+      </div>
+    </article>
+    <article class="sample-card sample-card-two">
+      <div class="sample-score sample-score-yellow">74</div>
+      <div>
+        <strong>#2 · Candidate B</strong>
+        <div class="score-track"><span style="width:74%"></span></div>
+        <p>Solid experience, fewer required skills</p>
+      </div>
+    </article>
+    <article class="sample-card sample-card-three">
+      <div class="sample-score sample-score-coral">58</div>
+      <div>
+        <strong>#3 · Candidate C</strong>
+        <div class="score-track"><span style="width:58%"></span></div>
+        <p>Partial skills match</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<div class="skill-ribbon" aria-label="Example skills">
+  <span>Python</span><span aria-hidden="true">✦</span><span>Leadership</span>
+  <span aria-hidden="true">✦</span><span>SQL</span><span aria-hidden="true">✦</span>
+  <span>Machine learning</span><span aria-hidden="true">✦</span><span>FastAPI</span>
+  <span aria-hidden="true">✦</span><span>Docker</span>
+</div>
+
+<section class="content-section" id="how">
+  <p class="eyebrow">Three steps</p>
+  <h2>Drop the pile. See the why.</h2>
+  <div class="step-grid">
+    <article class="color-card card-yellow">
+      <span class="step-number">1</span>
+      <h3>Add the job</h3>
+      <p>Paste a job description or upload a file. Required and preferred skills are separated.</p>
+    </article>
+    <article class="color-card card-lime">
+      <span class="step-number">2</span>
+      <h3>Add resumes</h3>
+      <p>Upload PDF or DOCX resumes. Skills, experience, and education are extracted.</p>
+    </article>
+    <article class="color-card card-coral">
+      <span class="step-number">3</span>
+      <h3>Read the why</h3>
+      <p>Compare ranked scores, matched and missing skills, and each candidate's explanation.</p>
+    </article>
+  </div>
+</section>
+
+<section class="content-section feature-section" id="features">
+  <p class="eyebrow">Designed to be explainable</p>
+  <h2>No mystery numbers.</h2>
+  <div class="feature-grid">
+    <article class="feature-card feature-teal">
+      <h3>It gets what they meant</h3>
+      <p>Semantic matching connects related experience even when the wording differs.</p>
+    </article>
+    <article class="feature-card">
+      <h3>Every score opens up</h3>
+      <p>Similarity, skills, experience, and education are shown as separate signals.</p>
+    </article>
+    <article class="feature-card feature-coral">
+      <h3>Check for score shifts</h3>
+      <p>Counterfactual audits can flag when changing a name changes a match score.</p>
+    </article>
+    <article class="feature-card feature-ink">
+      <h3>AI explains, it doesn’t decide</h3>
+      <p>Ranking works without an LLM. Explanations use score evidence and have a clear fallback.</p>
+    </article>
+  </div>
+</section>
+
+<section class="closing-banner">
+  <p class="eyebrow">Start with one role</p>
+  <h2>Got a <span class="highlight">pile?</span></h2>
+  <p>One job description. All your resumes. A ranking you can explain.</p>
+  <a class="button button-lime" href="{{ '/dashboard' if user else '/signup' }}">Try Resu AI</a>
+</section>
+{% endblock %}

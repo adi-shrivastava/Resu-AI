@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Recruiter workspace · Resu AI{% endblock %}
+
+{% block content %}
+<section class="dashboard-heading">
+  <p class="eyebrow">Recruiter workspace</p>
+  <h1>Hi {{ user.name }}, let’s find the <span class="highlight">fit.</span></h1>
+  <p>Start a ranking run and inspect the evidence behind every score.</p>
+</section>
+
+<section class="stat-grid" aria-label="Workspace summary">
+  <article class="stat-card card-lime"><strong>{{ summary.candidate_count }}</strong><span>resumes in the pile</span></article>
+  <article class="stat-card card-yellow"><strong>{{ summary.job_count }}</strong><span>job descriptions</span></article>
+  <article class="stat-card card-coral"><strong>{{ summary.match_count }}</strong><span>match results saved</span></article>
+</section>
+
+<div class="dashboard-grid">
+  <section class="dashboard-column">
+    <div class="section-heading">
+      <div><p class="eyebrow">Rank candidates</p><h2>New matching run</h2></div>
+    </div>
+    <form class="panel form-panel" data-ranking-form>
+      <label for="job-text">Job description</label>
+      <textarea id="job-text" name="raw_text" rows="7" placeholder="Paste the role, requirements, and preferred qualifications..."></textarea>
+      <label for="job-file">Or upload a job description</label>
+      <input id="job-file" name="file" type="file" accept=".pdf,.docx,.txt">
+      <label for="resume-files">Candidate resumes</label>
+      <input id="resume-files" name="resumes" type="file" accept=".pdf,.docx,.txt" multiple required>
+      <p class="helper-text">PDF, DOCX, or TXT · Up to 10 MB per file</p>
+      <button class="button button-lime" type="submit" data-submit-button>Rank resumes</button>
+      <p class="form-message" data-ranking-message role="status" aria-live="polite"></p>
+    </form>
+
+    <section class="results-section" data-results-section hidden>
+      <div class="section-heading">
+        <div><p class="eyebrow">Results</p><h2>Ranked candidates</h2></div>
+        <span class="result-count" data-result-count></span>
+      </div>
+      <div class="result-list" data-result-list></div>
+    </section>
+  </section>
+
+  <aside class="dashboard-column">
+    <section>
+      <p class="eyebrow">Recent activity</p>
+      <h2>Latest jobs</h2>
+      <div class="activity-list">
+        {% for job in summary.latest_jobs %}
+          <article class="activity-card">
+            <div>
+              <strong>{{ job.title or "Untitled job" }}</strong>
+              <span>Job #{{ job.id }}</span>
+            </div>
+            <button class="button button-small button-outline" type="button" data-rerun-job="{{ job.id }}">View ranking</button>
+          </article>
+        {% else %}
+          <div class="empty-card">
+            <strong>No jobs yet</strong>
+            <p>Create a job description to start your first ranking.</p>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="privacy-note">
+      <strong>You make the call.</strong>
+      <p>Scores help organize a review. They are not a hiring decision; review candidate information directly.</p>
+    </section>
+  </aside>
+</div>
+{% endblock %}

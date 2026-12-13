@@ -1,12 +1,13 @@
 import time
-import json
 import hashlib
 import secrets
 from pathlib import Path
 
 from fastapi import FastAPI, UploadFile, File, Form, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, JSONResponse, Response
+from fastapi.responses import JSONResponse, RedirectResponse
+from fastapi.staticfiles import StaticFiles
+from fastapi.templating import Jinja2Templates
 
 from app.config import settings
 from app.db import Database
@@ -23,6 +24,12 @@ app = FastAPI(
     description="Semantic resume-to-job description matching and ranking",
     version="1.0.0",
 )
+app.mount(
+    "/static",
+    StaticFiles(directory=Path(__file__).parent / "static"),
+    name="static",
+)
+templates = Jinja2Templates(directory=Path(__file__).parent / "templates")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -96,8 +103,30 @@ def validate_upload(filename: str, content: bytes):
 
 
 @app.get("/", include_in_schema=False)
-async def ui():
-    return FileResponse("app/static/index.html")
+async def home(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="index.html",
+        context={"user": current_user(request)},
+    )
+
+
+@app.get("/login", include_in_schema=False)
+async def login_page(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="auth/login.html",
+        context={"user": current_user(request)},
+    )
+
+
+@app.get("/signup", include_in_schema=False)
+async def signup_page(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="auth/signup.html",
+        context={"user": current_user(request)},
+    )
 
 
 @app.post("/auth/signup")
@@ -175,6 +204,29 @@ async def me(request: Request):
 
 @app.get("/dashboard")
 async def dashboard(request: Request):
+    user = current_user(request)
+    if not user:
+        return RedirectResponse("/login", status_code=303)
+
+    if user["role"] == "recruiter":
+        return templates.TemplateResponse(
+            request=request,
+            name="recruiter/r_dashboard.html",
+            context={
+                "user": user,
+                "summary": db.dashboard_summary(),
+            },
+        )
+
+    return templates.TemplateResponse(
+        request=request,
+        name="candidate/c_dashboard.html",
+        context={"user": user},
+    )
+
+
+@app.get("/api/dashboard")
+async def dashboard_data(request: Request):
     user = current_user(request)
     if not user:
         raise HTTPException(401, "Please log in.")

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#8ee8df">
+  <title>{% block title %}Resu AI{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', path='/css/app.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Resu AI home">Resu AI<span>.</span></a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/#how">How it works</a>
+        <a href="/#features">Features</a>
+        {% if user %}
+          <a href="/dashboard">Dashboard</a>
+          <span class="nav-user">{{ user.name }}</span>
+          <button class="button button-small button-lime" type="button" data-logout>Log out</button>
+        {% else %}
+          <a href="/login">Log in</a>
+          <a class="button button-small button-lime" href="/signup">Sign up</a>
+        {% endif %}
+      </nav>
+    </header>
+
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand brand-small" href="/">Resu AI<span>.</span></a>
+      <p>Resume matching you can explain. Built for learning, not automated hiring decisions.</p>
+    </footer>
+  </div>
+  <script src="{{ url_for('static', path='/js/app.js') }}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
